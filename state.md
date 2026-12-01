@@ -62,8 +62,7 @@ complete C++ port is in `../SecondRealityPlusPlus`; a copy of the released demo 
    - state.md stays in the repository (the README calls it Claude Code's working notes), free of
      personal details.
    - The README links the demo video on YouTube (the Modern-look export).
-5. `docs/images/window.png` (the README's picture) is out of date because the list has a new first row.
-   It needs a screenshot from the user, of the window only.
+5. DONE 2026-12-01: `docs/images/window.png` is a new capture of the window (Lens chosen).
 6. Interface ideas: only if the user brings them up.
 
 ## How to build and run
