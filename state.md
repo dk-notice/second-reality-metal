@@ -46,16 +46,25 @@ complete C++ port is in `../SecondRealityPlusPlus`; the user's copy of the relea
    - The keychain holds: the certificate "Developer ID Application: <name removed> (<team id removed>)"
      (G2, valid to 2027-12-31; Xcode's Manage Certificates had refused with "only the Account
      Holder", the website route worked) and the notary profile `srmetal-notary`.
-   - Still the user's: back up the certificate as a .p12 (Keychain Access > My Certificates >
-     Export), kept off this Mac. Decide how to give the zip (AirDrop, a link, or a GitHub Release:
-     publishing, so only on the user's say).
+   - The certificate is backed up as a .p12 off this Mac (user, 2026-12-01). The user sends the zip to
+     a friend themselves.
    - The friend needs Apple Silicon and macOS 15 or later. The first open shows macOS's usual "downloaded
      from the Internet. Are you sure?" question (normal for every downloaded app), no warning.
    - Changing the bundle id reset the app's remembered settings (only Music > Allow for Output Delay,
      which defaults to on).
-4. `docs/images/window.png` (the README's picture) is out of date because the list has a new first row.
+4. NEXT (a fresh session): A PUBLIC-REPOSITORY REVIEW OF THE DOCS, as they read on GitHub. Current,
+   true, nothing extra, and fit for a public repository. The docs were last checked against the code on
+   2026-11-27; since then only the release work changed them (commit 335e72a).
+   - PERSONAL DETAILS: the user's email address went into state.md in commit 3b8ae97 and out again in
+     335e72a; both are on GitHub, so it is in the public HISTORY (no current file has it). Removing it
+     needs a history rewrite and a force push: the user's decision, never done unasked. The
+     certificate's name (the user's name and Team ID) is in `build.sh` and here; Apple prints it in
+     every signed app, so it is not secret, but the user may still prefer it out of the repository
+     (`SIGN_IDENTITY` can supply it).
+   - Whether state.md (notes addressed to Claude) belongs in the public repository at all.
+5. `docs/images/window.png` (the README's picture) is out of date because the list has a new first row.
    It needs a screenshot from the user, of the window only.
-5. Interface ideas: only if the user brings them up.
+6. Interface ideas: only if the user brings them up.
 
 ## How to build and run
 - `./build.sh` builds `build/SRMetal.app`. The first build also builds libopenmpt (about 15 s); run it
