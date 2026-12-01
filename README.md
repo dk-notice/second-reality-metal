@@ -4,13 +4,25 @@ Future Crew's 1993 PC demo *Second Reality*, re-created from scratch, scene by s
 app that draws on the graphics chip. Each scene can be watched on its own, and **Play Demo** runs them in
 the original order with the original music.
 
-**Download it:** the ready-to-run app is on the
-[latest release](https://github.com/dk-notice/second-reality-metal/releases/latest) page (a Mac with Apple
-silicon and macOS 15 or later; signed and notarised, so it opens without a warning). Or build it yourself,
-below.
-
 **Watch it:** [the whole demo on YouTube](https://www.youtube.com/watch?v=sor9QusiUv4), in the Modern
 look, exported directly from the program (see [Exporting the demo as a video](#exporting-the-demo-as-a-video)).
+
+## Download
+
+[![Download the app](https://img.shields.io/github/v/release/dk-notice/second-reality-metal?label=Download&style=for-the-badge&color=2ea44f)](https://github.com/dk-notice/second-reality-metal/releases/latest)
+
+**[Download the latest version](https://github.com/dk-notice/second-reality-metal/releases/latest)**: on
+that page, click **SecondReality-Metal-&lt;version&gt;.zip** under "Assets".
+
+1. Double-click the zip to unzip it.
+2. Drag **Second Reality - Metal** to your Applications folder.
+3. Open it. macOS asks whether to open an app downloaded from the Internet (it does this for every
+   downloaded app): choose Open. The demo starts playing.
+
+Needs a Mac with Apple silicon (M1 or later) and macOS 15 or later. The app is signed and notarised by
+Apple, so there is no other warning. To build it yourself instead, see [Build and run](#build-and-run).
+
+## Two looks
 
 Every scene can be shown two ways, switchable at any time:
 
