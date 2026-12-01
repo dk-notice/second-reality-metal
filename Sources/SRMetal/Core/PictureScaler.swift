@@ -2,8 +2,8 @@ import Foundation
 import Metal
 
 /// Scales a small original picture (e.g. 320x200) up for the Modern look, on the graphics chip.
-/// Four ways were compared (2026-11-24, `--scaler-compare`); the user chose Super-xBR, which the app
-/// now uses for every picture (`upscaled(_:device:)`): made once, 8x (chosen over 4x the same day for
+/// Four ways were compared (`--scaler-compare`) and Super-xBR was chosen, which the app
+/// now uses for every picture (`upscaled(_:device:)`): made once, 8x (chosen over 4x for
 /// crisper outlines in fullscreen), then stretched smoothly.
 ///
 /// - `smooth`: ordinary bilinear stretching (each screen pixel mixes the four nearest picture pixels).
@@ -16,7 +16,7 @@ import Metal
 ///
 /// The xBR shaders are written for Metal from Hyllian's published shaders (libretro "slang-shaders",
 /// `edge-smoothing/xbr/shaders/xbr-lv2-standalone.slang` and `super-xbr/super-xbr-pass0..2.slang`,
-/// MIT licence, copyright 2011-2022 Hyllian; see ThirdParty/xBR-LICENSE.txt), with the settings of their default presets.
+/// MIT licence, copyright 2011-2022 (xBR level 2) and 2015 (Super-xBR) Hyllian; see ThirdParty/xBR-LICENSE.txt), with the settings of their default presets.
 final class PictureScaler {
     enum Method: String, CaseIterable {
         case smooth, sharp, xbrLv2 = "xbr-lv2", superXBR = "super-xbr", superXBR8 = "super-xbr-8"
