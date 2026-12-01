@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-12-01 (the Developer ID certificate and the notarisation password are in the keychain)
+Last updated: 2026-12-01 (the signed, notarised release 1.0 is made)
 
 ## Goal
 A native macOS app that re-creates Second Reality (Future Crew, 1993) from scratch, drawn on the graphics
@@ -25,9 +25,8 @@ complete C++ port is in `../SecondRealityPlusPlus`; the user's copy of the relea
   `tools/demo_timeline.py` gives.
 - The video export works. The Modern-look video of the whole demo is on YouTube.
 - main is on GitHub. The repository is PUBLIC.
-- The app is Apple Silicon only (arm64) and needs macOS 15. It is signed ad hoc so far (the Developer ID certificate is
-  installed, not yet used by `build.sh`), so other Macs warn
-  about it.
+- The app is Apple Silicon only (arm64) and needs macOS 15. `./build.sh` signs it ad hoc (this Mac only); `./build.sh
+  release` makes the signed, notarised zip for other Macs.
 
 ## Next steps
 1. DONE 2026-11-27: the documentation clean-up.
@@ -37,31 +36,23 @@ complete C++ port is in `../SecondRealityPlusPlus`; the user's copy of the relea
    - Every page was checked against the code.
 2. DONE 2026-11-27: the plasma's self-test pictures now land in each of its three falls (17
    checkpoints in `Core/DemoScene.swift`); with the fall broken in the drawing only, six fail.
-3. SIGNED RELEASE, when the user asks. The app is to be shared outside the App Store without a warning,
-   so it is signed with a Developer ID certificate and notarised. The user has an Apple Developer
-   account.
-   - DONE 2026-12-01: the certificate. "Developer ID Application: <name removed> (<team id removed>)",
-     issued by the G2 authority, valid to 2027-12-31, private key "SR Metal Developer ID" in the login
-     keychain. Team ID <team id removed> (not secret). Xcode's Manage Certificates refused with "only the
-     Account Holder" although the user is the (individual) Account Holder and Xcode had the paid team;
-     the website route (Keychain Access request, Developer ID > Developer ID Application > G2 Sub-CA)
-     worked. A test copy signed with `--options runtime --timestamp` verifies and passes the full
-     self-test.
-   - The user's steps still to do:
-     - Back up the certificate and key: Keychain Access > My Certificates > Export as .p12 with a
-       password, kept off this Mac and out of the project.
-   - DONE 2026-12-01: the notarisation credentials, keychain profile `srmetal-notary` (Apple ID
-     <email removed>, team <team id removed>); `notarytool history --keychain-profile srmetal-notary`
-     works from Claude's shell. The first try saved nothing (the prompt's password was rejected);
-     running it in the Terminal panel let Claude read the result.
-   - Claude's steps:
-     - Replace the bundle identifier `local.srmetal` and set the version to 1.0.
-     - Make an app icon from one of the demo's own pictures (no AI art); the user picks which.
-     - Add an optional release mode to `build.sh`: sign with the hardened runtime, zip, `notarytool
-       submit`, `stapler staple`. Both tools are in the Command Line Tools (checked).
-     - Check the result with `spctl` and the self-test. The self-test stays in the released program.
-   - Requirements to tell the friend: Apple Silicon, macOS 15 or later. An Intel build would be an
-     extra step and cannot be tested here.
+3. SIGNED RELEASE: DONE 2026-12-01. `./build.sh release` makes `build/SecondReality-Metal-1.0.zip`
+   (16 MB): "Second Reality - Metal.app", bundle id `io.github.dk-notice.srmetal`, version 1.0, icon
+   from the end picture (`Data/AppIcon`, dark blue background: the user's choice). Signed with the
+   Developer ID certificate and the hardened runtime (no entitlements needed), notarised by Apple
+   (Accepted; it took about 45 minutes the first time), stapled. Checked on a copy marked as downloaded
+   (quarantine): `spctl` accepts it ("Notarized Developer ID"), `stapler validate` and
+   `syspolicy_check distribution` pass, and the full self-test passes from it.
+   - The keychain holds: the certificate "Developer ID Application: <name removed> (<team id removed>)"
+     (G2, valid to 2027-12-31; Xcode's Manage Certificates had refused with "only the Account
+     Holder", the website route worked) and the notary profile `srmetal-notary`.
+   - Still the user's: back up the certificate as a .p12 (Keychain Access > My Certificates >
+     Export), kept off this Mac. Decide how to give the zip (AirDrop, a link, or a GitHub Release:
+     publishing, so only on the user's say).
+   - The friend needs Apple Silicon and macOS 15 or later. The first open shows macOS's usual "downloaded
+     from the Internet. Are you sure?" question (normal for every downloaded app), no warning.
+   - Changing the bundle id reset the app's remembered settings (only Music > Allow for Output Delay,
+     which defaults to on).
 4. `docs/images/window.png` (the README's picture) is out of date because the list has a new first row.
    It needs a screenshot from the user, of the window only.
 5. Interface ideas: only if the user brings them up.
@@ -133,10 +124,11 @@ complete C++ port is in `../SecondRealityPlusPlus`; the user's copy of the relea
   - `CoreChecks.swift`: `run` calls every other check. The other checks live next to what they check,
     as extensions of `CoreChecks`.
 - `Data/`: original files loaded at run time. Each folder has a README saying what the files are, why
-  they ship, and their SHA-256.
+  they ship, and their SHA-256. `Data/AppIcon/AppIcon.icns` is the app's icon (made, not original).
 - `artwork/original/`: every picture the demo shows, exported to PNG by `tools/art_export.py`. Do not
   edit them by hand. The `rgb/` copies are what the app loads.
-- `tools/`: development-only Python, standard library only.
+- `tools/`: development-only Python, standard library only, plus `app_icon.sh` and `app_icon.swift`
+  (make `Data/AppIcon/AppIcon.icns` from the end picture; Command Line Tools only).
   - One `<scene>_reference.py` per replayed scene.
   - `demo_timeline.py` and `music_steps.c`.
   - `art_export.py`.

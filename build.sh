@@ -47,19 +47,24 @@ cat > "$APP/Contents/Info.plist" <<'EOF'
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleName</key><string>SR Metal</string>
-    <key>CFBundleDisplayName</key><string>SR Metal</string>
-    <key>CFBundleIdentifier</key><string>local.srmetal</string>
+    <key>CFBundleName</key><string>Second Reality - Metal</string>
+    <key>CFBundleDisplayName</key><string>Second Reality - Metal</string>
+    <key>CFBundleIdentifier</key><string>io.github.dk-notice.srmetal</string>
     <key>CFBundleExecutable</key><string>SRMetal</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>0.1</string>
+    <key>CFBundleShortVersionString</key><string>1.0</string>
     <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>LSMinimumSystemVersion</key><string>15.0</string>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSPrincipalClass</key><string>NSApplication</string>
 </dict>
 </plist>
 EOF
+
+# The app's icon, made from the end picture by tools/app_icon.sh (see Data/AppIcon/README.md).
+mkdir -p "$APP/Contents/Resources"
+cp Data/AppIcon/AppIcon.icns "$APP/Contents/Resources/"
 
 # The original tracker songs (scrambled as shipped; the program unscrambles them): see Data/Music/README.md.
 mkdir -p "$APP/Contents/Resources/Music"
@@ -117,3 +122,43 @@ if [ "$signed" != yes ]; then
 fi
 
 echo "Built $APP"
+
+# ---------------------------------------------------------------------------------------------------
+# ./build.sh release: also makes the copy to give to other people, build/SecondReality-Metal-<version>.zip.
+# The app is signed with the Developer ID certificate and the hardened runtime, sent to Apple's notary
+# service (it scans the app; usually a few minutes), and Apple's approval is stapled to it, so other
+# Macs open it without a warning, even offline. Needs, in this Mac's keychain: the certificate (with its
+# private key) and the notary password stored by `xcrun notarytool store-credentials` (state.md, "Next
+# steps"). Nothing secret is in this file: the certificate's name is printed in every app it signs.
+# The work is done in a temporary folder outside the project, which a synced folder cannot re-tag.
+[ "${1:-}" = release ] || exit 0
+trap - EXIT          # from here a failure must not delete the app just built
+
+IDENTITY="${SIGN_IDENTITY:-Developer ID Application: <name removed> (<team id removed>)}"
+PROFILE="${NOTARY_PROFILE:-srmetal-notary}"
+NAME="Second Reality - Metal"
+VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP/Contents/Info.plist")
+ZIP="build/SecondReality-Metal-$VERSION.zip"
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+rm -f "$ZIP"
+
+ditto "$APP" "$WORK/$NAME.app"
+xattr -cr "$WORK/$NAME.app"
+codesign --force --options runtime --timestamp --sign "$IDENTITY" "$WORK/$NAME.app"
+codesign --verify --strict --verbose=1 "$WORK/$NAME.app"
+
+echo "Sending to Apple's notary service and waiting for its answer..."
+ditto -c -k --keepParent "$WORK/$NAME.app" "$WORK/upload.zip"
+xcrun notarytool submit "$WORK/upload.zip" --keychain-profile "$PROFILE" --wait | tee "$WORK/notary.txt"
+if ! grep -q "status: Accepted" "$WORK/notary.txt"; then
+    id=$(sed -n 's/^ *id: //p' "$WORK/notary.txt" | head -1)
+    echo "Apple did not accept the app. Its report: xcrun notarytool log $id --keychain-profile $PROFILE" >&2
+    exit 1
+fi
+
+xcrun stapler staple "$WORK/$NAME.app"
+xcrun stapler validate "$WORK/$NAME.app"
+spctl --assess --type execute --verbose=2 "$WORK/$NAME.app"
+ditto -c -k --keepParent "$WORK/$NAME.app" "$ZIP"
+echo "Made $ZIP: signed, notarised and stapled. This is the file to give to other people."
