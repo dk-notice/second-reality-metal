@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-11-27 (the documentation was cleaned up and checked against the code)
+Last updated: 2026-12-01 (the Developer ID certificate is installed)
 
 ## Goal
 A native macOS app that re-creates Second Reality (Future Crew, 1993) from scratch, drawn on the graphics
@@ -25,7 +25,8 @@ complete C++ port is in `../SecondRealityPlusPlus`; the user's copy of the relea
   `tools/demo_timeline.py` gives.
 - The video export works. The Modern-look video of the whole demo is on YouTube.
 - main is on GitHub. The repository is PUBLIC.
-- The app is Apple Silicon only (arm64) and needs macOS 15. It is signed ad hoc, so other Macs warn
+- The app is Apple Silicon only (arm64) and needs macOS 15. It is signed ad hoc so far (the Developer ID certificate is
+  installed, not yet used by `build.sh`), so other Macs warn
   about it.
 
 ## Next steps
@@ -39,13 +40,19 @@ complete C++ port is in `../SecondRealityPlusPlus`; the user's copy of the relea
 3. SIGNED RELEASE, when the user asks. The app is to be shared outside the App Store without a warning,
    so it is signed with a Developer ID certificate and notarised. The user has an Apple Developer
    account.
-   - The user's steps:
-     - Create a "Developer ID Application" certificate (Keychain Access makes the request; upload it at
-       developer.apple.com; install the downloaded certificate). None is installed yet (checked
-       2026-11-27).
-     - Make an app-specific password at account.apple.com. Store it with `xcrun notarytool
-       store-credentials`, which keeps it in the keychain, never in git.
-     - Give Claude the Team ID.
+   - DONE 2026-12-01: the certificate. "Developer ID Application: <name removed> (<team id removed>)",
+     issued by the G2 authority, valid to 2027-12-31, private key "SR Metal Developer ID" in the login
+     keychain. Team ID <team id removed> (not secret). Xcode's Manage Certificates refused with "only the
+     Account Holder" although the user is the (individual) Account Holder and Xcode had the paid team;
+     the website route (Keychain Access request, Developer ID > Developer ID Application > G2 Sub-CA)
+     worked. A test copy signed with `--options runtime --timestamp` verifies and passes the full
+     self-test.
+   - The user's steps still to do:
+     - Back up the certificate and key: Keychain Access > My Certificates > Export as .p12 with a
+       password, kept off this Mac and out of the project.
+     - Make an app-specific password at account.apple.com (Sign-In and Security > App-Specific
+       Passwords) and store it with `xcrun notarytool store-credentials <profile> --apple-id <email>
+       --team-id <team id removed>` (it prompts for the password; kept in the keychain, never in git).
    - Claude's steps:
      - Replace the bundle identifier `local.srmetal` and set the version to 1.0.
      - Make an app icon from one of the demo's own pictures (no AI art); the user picks which.
