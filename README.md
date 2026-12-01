@@ -4,6 +4,11 @@ Future Crew's 1993 PC demo *Second Reality*, re-created from scratch, scene by s
 app that draws on the graphics chip. Each scene can be watched on its own, and **Play Demo** runs them in
 the original order with the original music.
 
+**Download it:** the ready-to-run app is on the
+[latest release](https://github.com/dk-notice/second-reality-metal/releases/latest) page (a Mac with Apple
+silicon and macOS 15 or later; signed and notarised, so it opens without a warning). Or build it yourself,
+below.
+
 **Watch it:** [the whole demo on YouTube](https://www.youtube.com/watch?v=sor9QusiUv4), in the Modern
 look, exported directly from the program (see [Exporting the demo as a video](#exporting-the-demo-as-a-video)).
 
@@ -149,6 +154,11 @@ or later without a warning, even offline. It needs, in the keychain of the Mac t
 "Developer ID Application" certificate with its private key and a notary password stored by
 `xcrun notarytool store-credentials` (the profile name and certificate can be changed with the
 `NOTARY_PROFILE` and `SIGN_IDENTITY` environment variables).
+
+To publish a new version: raise the version in `build.sh` (`CFBundleShortVersionString`, and
+`CFBundleVersion` by one), commit, run `./build.sh release`, then tag that commit and make a GitHub
+release with the zip attached, for example
+`gh release create v1.1 build/SecondReality-Metal-1.1.zip --title "Second Reality - Metal 1.1"`.
 
 ### Controls
 

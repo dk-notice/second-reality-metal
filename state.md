@@ -48,6 +48,8 @@ complete C++ port is in `../SecondRealityPlusPlus`; a copy of the released demo 
      (G2, valid to 2027-12-31; Xcode's Manage Certificates had refused with "only the Account
      Holder", the website route worked) and the notary profile `srmetal-notary`.
    - The certificate is backed up as a .p12 off this Mac (2026-12-01). The user hands out the zip.
+   - PUBLISHED 2026-12-01 as the GitHub release `v1.0` (tag on bf1272e, the commit the zip was built
+     from), linked from the README. A new version: see the README, "Making the copy to give away".
    - The zip was made again on 2026-12-01 with the licence notices inside (notarised, checked unpacked
      as Finder does and marked as downloaded: accepted, self-test passes). That copy is the one given out.
    - Whoever runs it needs Apple Silicon and macOS 15 or later. The first open shows macOS's usual "downloaded
