@@ -25,7 +25,7 @@ complete C++ port is in `../SecondRealityPlusPlus`; a copy of the released demo 
   `tools/demo_timeline.py` gives.
 - The video export works. The Modern-look video of the whole demo is on YouTube (`youtu.be/sor9QusiUv4`,
   linked from the README).
-- main is on GitHub. The repository is PUBLIC.
+- main is on GitHub as `dk-notice/second-reality-metal` (renamed 2026-12-01). The repository is PUBLIC.
 - The app is Apple Silicon only (arm64) and needs macOS 15. `./build.sh` signs it ad hoc (this Mac only); `./build.sh
   release` makes the signed, notarised zip for other Macs.
 
@@ -56,8 +56,8 @@ complete C++ port is in `../SecondRealityPlusPlus`; a copy of the released demo 
      which defaults to on).
 4. DONE 2026-12-01: the public-repository review of the docs.
    - The git history was rewritten (`git filter-repo`) to remove personal details and force-pushed
-     with the user's OK; every commit from the certificate work on has a new ID. Asking GitHub Support
-     to purge the old cached commits is the user's to do. Never put personal details in a file or a
+     with the user's OK; every commit from the certificate work on has a new ID. GitHub still serves the
+     old commits by ID; the user chose not to ask GitHub Support to purge them (2026-12-01). Never put personal details in a file or a
      commit message.
    - `build.sh` finds the signing certificate in the keychain; the app carries the three licence notices
      (`Contents/Resources/Licences/`).
