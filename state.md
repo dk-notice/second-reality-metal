@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-12-01 (the Developer ID certificate is installed)
+Last updated: 2026-12-01 (the Developer ID certificate and the notarisation password are in the keychain)
 
 ## Goal
 A native macOS app that re-creates Second Reality (Future Crew, 1993) from scratch, drawn on the graphics
@@ -50,9 +50,10 @@ complete C++ port is in `../SecondRealityPlusPlus`; the user's copy of the relea
    - The user's steps still to do:
      - Back up the certificate and key: Keychain Access > My Certificates > Export as .p12 with a
        password, kept off this Mac and out of the project.
-     - Make an app-specific password at account.apple.com (Sign-In and Security > App-Specific
-       Passwords) and store it with `xcrun notarytool store-credentials <profile> --apple-id <email>
-       --team-id <team id removed>` (it prompts for the password; kept in the keychain, never in git).
+   - DONE 2026-12-01: the notarisation credentials, keychain profile `srmetal-notary` (Apple ID
+     <email removed>, team <team id removed>); `notarytool history --keychain-profile srmetal-notary`
+     works from Claude's shell. The first try saved nothing (the prompt's password was rejected);
+     running it in the Terminal panel let Claude read the result.
    - Claude's steps:
      - Replace the bundle identifier `local.srmetal` and set the version to 1.0.
      - Make an app icon from one of the demo's own pictures (no AI art); the user picks which.
