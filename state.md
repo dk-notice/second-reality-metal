@@ -1,13 +1,13 @@
 # Project state
 
-Last updated: 2026-12-01 (the signed, notarised release 1.0 is made)
+Last updated: 2026-12-01 (public-repository review under way)
 
 ## Goal
 A native macOS app that re-creates Second Reality (Future Crew, 1993) from scratch, drawn on the graphics
 chip with Metal: every part as a scene, and the whole demo with its music ("Play Demo"). Each scene has
 two looks: Modern (full resolution, smooth) and 1993 (original pixels, usually 320x200; 70 steps per
 second). The original source is public domain and lives in `../secondreality` for reference; the existing
-complete C++ port is in `../SecondRealityPlusPlus`; the user's copy of the released demo is in
+complete C++ port is in `../SecondRealityPlusPlus`; a copy of the released demo is in
 `../second-reality-original`.
 
 ## Status (2026-11-27)
@@ -43,25 +43,22 @@ complete C++ port is in `../SecondRealityPlusPlus`; the user's copy of the relea
    (Accepted; it took about 45 minutes the first time), stapled. Checked on a copy marked as downloaded
    (quarantine): `spctl` accepts it ("Notarized Developer ID"), `stapler validate` and
    `syspolicy_check distribution` pass, and the full self-test passes from it.
-   - The keychain holds: the certificate "Developer ID Application: <name removed> (<team id removed>)"
+   - The keychain holds: the "Developer ID Application" certificate, which `build.sh` finds by itself
      (G2, valid to 2027-12-31; Xcode's Manage Certificates had refused with "only the Account
      Holder", the website route worked) and the notary profile `srmetal-notary`.
-   - The certificate is backed up as a .p12 off this Mac (user, 2026-12-01). The user sends the zip to
-     a friend themselves.
-   - The friend needs Apple Silicon and macOS 15 or later. The first open shows macOS's usual "downloaded
+   - The certificate is backed up as a .p12 off this Mac (2026-12-01). The user hands out the zip.
+   - Whoever runs it needs Apple Silicon and macOS 15 or later. The first open shows macOS's usual "downloaded
      from the Internet. Are you sure?" question (normal for every downloaded app), no warning.
    - Changing the bundle id reset the app's remembered settings (only Music > Allow for Output Delay,
      which defaults to on).
-4. NEXT (a fresh session): A PUBLIC-REPOSITORY REVIEW OF THE DOCS, as they read on GitHub. Current,
-   true, nothing extra, and fit for a public repository. The docs were last checked against the code on
-   2026-11-27; since then only the release work changed them (commit 335e72a).
-   - PERSONAL DETAILS: the user's email address went into state.md in commit 3b8ae97 and out again in
-     335e72a; both are on GitHub, so it is in the public HISTORY (no current file has it). Removing it
-     needs a history rewrite and a force push: the user's decision, never done unasked. The
-     certificate's name (the user's name and Team ID) is in `build.sh` and here; Apple prints it in
-     every signed app, so it is not secret, but the user may still prefer it out of the repository
-     (`SIGN_IDENTITY` can supply it).
-   - Whether state.md (notes addressed to Claude) belongs in the public repository at all.
+4. IN PROGRESS (2026-12-01): A PUBLIC-REPOSITORY REVIEW OF THE DOCS, as they read on GitHub.
+   - Decided: the git history is rewritten to remove personal details (the user's OK, 2026-12-01),
+     then force-pushed only after the user confirms. `build.sh` finds the signing certificate in the
+     keychain, so no name is in the code.
+   - Decided: state.md stays in the repository, kept free of personal details.
+   - Proposed, waiting for the user's OK: (A) licence notices into the app and the README's licence
+     section; (B) "the user chose" wording in `PictureScaler.swift`; (C) internal wording in the docs
+     (scene pages, `../secondreality` paths, links); (D) README title and the GitHub description.
 5. `docs/images/window.png` (the README's picture) is out of date because the list has a new first row.
    It needs a screenshot from the user, of the window only.
 6. Interface ideas: only if the user brings them up.
