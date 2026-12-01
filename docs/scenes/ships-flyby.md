@@ -20,7 +20,7 @@ viewer, close enough to fill the picture, and chase after it until all four are 
 formula:
 
 - The **background** is a hand-painted picture from the 1993 demo (`U2ABG.UH`, the horizon from the
-  demo's opening), kept at the user's request because the ships were made to fly over it.
+  demo's opening), kept because the ships were made to fly over it.
 - The **ships** are the original's 3D models, and their **flight** is the original's recorded
   animation, made by Future Crew in 3D Studio. Models and animation cannot be calculated.
 
@@ -166,7 +166,7 @@ picture; no such file is shipped.
   those from the original assembly run instruction by instruction (see
   [the engine's page](../visu-engine.md)). Fifteen of them are whole frames of this
   animation (frames 20, 60, 100, 140, 180, 220, 262, 275, 300, 340, 380, 420, 460, 500, 520), drawn
-  into an empty screen. The self-test now also draws those frames through the SCENE and requires:
+  into an empty screen. The self-test also draws those frames through the SCENE and requires:
   wherever the test picture has a ship pixel, the scene has the same colour number; everywhere else
   the scene shows the background untouched. All fifteen agree.
 - **The background picture and the palette.** The picture file in `Data/Visu/` is byte for byte the
@@ -189,7 +189,7 @@ picture; no such file is shipped.
     in the loop, through the pause or across the loop point.
   - **The glide is even**: with the modern look sampled at half steps, the two halves of each step
     carry the same amount of change (2% apart on average).
-  - **No flicker.** The engine's notes predicted trouble where surfaces lie almost on top of each
+  - **No flicker.** The engine's page predicted trouble where surfaces lie almost on top of each
     other (the big ship's hull panels). None showed: at half-step sampling the big ship's whole
     pass has almost no blink pixels (under 350 of 691,200 in any picture, on thin moving edges).
   - **The one violent moment is the original's own.** Around steps 331 to 346 the fighters burst into

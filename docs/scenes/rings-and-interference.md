@@ -170,7 +170,7 @@ Not reproduced:
 ### Inside Play Demo
 
 Play Demo shows Rings for 256 steps, as long as the original's, then Interference until the music's
-frame counter reaches 925. That counter counts music ticks, 52 a second (see `docs/demo-timeline.md`),
+frame counter reaches 925. That counter counts music ticks, 52 a second (see [the demo's timeline](../demo-timeline.md)),
 so the interference shows for 989 steps, measured from the script's silent run.
 
 Inside Play Demo the interference follows the original:

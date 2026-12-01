@@ -136,7 +136,7 @@ The part has no music cues.
 
 - Nothing was compared with the original running. The start-address lag rests on VGA behaviour.
 - The original drew each screen's text and picture after its first wait; on a slow PC that took longer
-  than a refresh, so each screen in 1993 lasted slightly more than 362 refreshes. Not counted (the timing
-  research does not count it either).
+  than a refresh, so each screen in 1993 lasted slightly more than 362 refreshes. Not counted (nor in
+  [the demo's timeline](../demo-timeline.md)).
 - The 1993 screen at the very start of a screen shows black; the fine scroll the card still held from
   the previous screen is not modelled (nothing is drawn within sight then).

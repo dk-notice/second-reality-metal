@@ -165,7 +165,7 @@ to the next.
   scene existed: 124 test pictures identical to those from the original assembly run instruction by
   instruction (see [the engine's page](../visu-engine.md)). Forty-five of them are whole frames of this animation,
   spread from frame 1 to frame 1800 and including both sides of the ship-ordering rule (905, 960,
-  1040, 1099 inside; 880 and 1101 outside). The self-test now also draws those frames
+  1040, 1099 inside; 880 and 1101 outside). The self-test also draws those frames
   through the SCENE (one engine drawing every frame from the start, onto colour 255) and requires the
   same colour number wherever the test picture has a pixel, and colour 255 everywhere else. All 45
   agree. That also shows the engine's carried-over state (see "Kept quirks") changes nothing in these
@@ -190,13 +190,13 @@ to the next.
   about half a second, on a background thread.
 - **The two looks against each other.** Pictures at 26 moments across the flight were looked at side
   by side: same city, same viewpoint, same ship. The self-test holds the two looks together at 6
-  steps as the app draws them (average difference per colour channel 3.9 of 255 at most, as the self-test prints today; the limit is 8).
+  steps as the app draws them (average difference per colour channel 3.9 of 255 at most, as the self-test prints it; the limit is 8).
 - **Motion, every step of the loop, by program** (`--motion-check`, below). All 3,604 steps were
   drawn in the modern look both on the step and half-way to the next (7,207 pictures) and in the
   1993 look (1,882 different pictures, fades included), and each picture was compared with its neighbours for (a) a
   change much bigger than the changes around it (a jump) and (b) pixels unlike both neighbours while
   the neighbours agree (something showing for one picture only). What it found:
-  - **The predicted depth trouble did not happen.** The engine's notes expected flicker where
+  - **The predicted depth trouble did not happen.** The engine's page expected flicker where
     objects lie almost on top of each other (roads 10 units above ground plates) and where the
     original forced the ship's drawing order. To test that directly, every animation frame was drawn
     a second time with the objects in REVERSE order: if two surfaces were fighting for the same
@@ -221,7 +221,8 @@ to the next.
     (within 1%).
 - **The glide** (self-test, every step): half-way through a frame every object is at the middle of
   its two recorded places, and each glide ends exactly where the next step starts. This is the check
-  that catches the "nothing pairs up, so it silently shows the next frame" trap met in the Ships scene.
+  that catches a blend that pairs nothing up and silently shows the next frame (see the
+  [engine's page](../visu-engine.md), "Pitfalls when changing a scene that uses the engine").
 - **The roll smoothing stays within half a degree** of the recording at every frame (self-test).
 - **The loop and restart**: black at both ends, step 3,639 is step 0 again, and restart returns to
   the exact first frame, engine state included (self-test). One engine drawing all 1,801 frames in

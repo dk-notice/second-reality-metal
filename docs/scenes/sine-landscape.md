@@ -181,8 +181,8 @@ The camera glides between steps.
     To have somewhere to glide to, the modern look runs one picture (1/35 second) behind the 1993 look.
     At the end it is fully out of sight from step 2046, two steps before the restart.
 - **The reference tool:** `tools/landscape_reference.py` has its own small interpreter (not the shared
-  `tools/x86interp.py`). From a git worktree its default folder path does not reach the original source:
-  pass the `COMAN` folder as the first argument.
+  `tools/x86interp.py`). It looks for the original source's `COMAN` folder next to this project; pass
+  another location as the first argument.
 
 ## What was not checked
 

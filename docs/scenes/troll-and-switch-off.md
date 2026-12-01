@@ -87,5 +87,5 @@ so the black sides stay crisp), and the dot is a small soft glow.
   (`COPPER.ASM` `copper_end`), so a palette set after pass k's wait would show with pass k's position;
   the model pairs flash 45 with the shake's SECOND refresh. The switch-off model assumes the first rule
   (its refresh 1), so the two scenes disagree. Settling it rests on how the VGA card latches the start
-  address, not on the source alone. The change, if wanted: flash = 45 - 3k on shake refreshes 0...15.
+  address, not on the source alone. The other reading would be flash = 45 - 3k on shake refreshes 0...15.
   (The self-test's troll check tests the first flash's value, not which refresh it comes on.)

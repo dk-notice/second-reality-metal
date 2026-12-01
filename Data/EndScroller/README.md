@@ -16,7 +16,7 @@ is a joke work-in-progress text ("A font test!!! Yeah!!!!"), and its font (`FONA
 `artwork/original/19-endscroller-font.png`) is 30 rows without Y, Z, ä, ö, / and &. The released font is not in
 the source release as a file; the port's authors took it from the released demo.
 
-Both files were taken on 2026-11-24 from the C++ port **SecondReality++** (`../SecondRealityPlusPlus`,
+Both files were taken on 2026-11-24 from the C++ port **SecondReality++** (
 <https://github.com/XorJS/SecondRealityPlusPlus>, commit 5827f3e, public domain under the Unlicense),
 whose authors extracted them from the released demo:
 

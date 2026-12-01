@@ -144,7 +144,7 @@ the original's perspective formula without the rounding.
 ## What was not checked
 
 - **Nothing was compared with the original program running.** No DOS emulator was used. Where each dot
-  goes within a picture is now checked against the original's code (above). These parts still rest on
+  goes within a picture is checked against the original's code (above). These parts still rest on
   reading `do_stars` and the video set-up (read twice): that switching
   off line-doubling gives 400 separate lines with stars on the even ones; the order of the palette change
   and the page swap; the step marks (900, 1200, 1500) and which routine runs when; and the EMS page

@@ -15,7 +15,8 @@ into the public domain in 2013.
 
 ## Where these came from
 
-`tools/art_export.py` reads the original source in `../secondreality` (and changes nothing there):
+`tools/art_export.py` reads the original source (<https://github.com/mtuomi/SecondReality>) from
+`../secondreality`, or from the folder in `SR_ORIGINAL`, and changes nothing there:
 
 ```bash
 python3 tools/art_export.py
@@ -34,8 +35,7 @@ file. Every picture matched its Deluxe Paint file pixel for pixel, except where 
 source folders also hold drafts and alternatives (for example `FOREST/KOE.LBM`, `WATER/KOE.LBM`,
 `ALKU/RYPPIS.LBM`); those were never shown and are not exported.
 
-The Ships horizon and the Glenz plate were already used by this project's scenes; the export of both
-agrees with them.
+The Ships horizon and the Glenz plate, which the scenes load from their own data, agree with the export.
 
 ## Pixel shapes
 

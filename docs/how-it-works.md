@@ -371,7 +371,8 @@ What was learned using them:
 
 - Read the part's MAKEFILE first: it settles which files, and even which artwork, were live.
 - Built files can differ from their generator source, and a source folder's compiled files from the
-  released program: check against the released one (see `state.md`, "Changing or rebuilding a scene").
+  released program: check against the released one, in `MAIN/DATA`, unpacked with `deark -m pklite` (then
+  `-m lzexe` or `-m exepack` if it is still packed).
 - Self-modifying code (numbers patched into instructions) needs a small text rewrite before it can be
   interpreted.
 - Compare palettes as well as screens: a reference run once found a port mistake that reading had missed.

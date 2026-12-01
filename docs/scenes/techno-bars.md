@@ -158,7 +158,7 @@ still not counted.
   full 420 and 840 refreshes (`doit1`, `doit2` only count refreshes). Only section 3 looks at the music's
   frame counter (`KOE.C` 495-500: past 2520 it sets its slide to zero, and on the next pass it stops).
   That counter was started with the rings and counts MUSIC TICKS, 52 a second in this song (see
-  `docs/demo-timeline.md`). Play Demo shows the scene for
+  [the demo's timeline](../demo-timeline.md)). Play Demo shows the scene for
   1,955 steps (measured from the script's silent run): section 3 for 695, so the circling is seen and
   the slide-off (on its own from step 1908) begins just before the cut.
 - Not reproduced: on its very last pass the original set the slide to zero, a black picture for one
