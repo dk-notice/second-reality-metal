@@ -62,7 +62,7 @@ refreshes and laid on top of the enlarged picture.
 - Not compared with the original running.
 - Inside Play Demo the end picture may start its fade-out one step after the original would have: the
   scene checks "music plus" with the music one step older than the original's "wait, then check" would
-  see. If so, the last, black step of the fade falls on the credits' first step. Not settled.
+  see. If so, the last, black step of the fade falls on the credits' first step. The source alone cannot settle it.
 - The original's white screen at the start was the palette at white over whatever was on screen (the
   title program also filled video memory with colour 15 first); this version shows the picture faded to
   full white, which is the same colour.

@@ -130,7 +130,7 @@ music's sync value each step, for the script's 5,605 steps; then the ships' hori
   from its own simulation of the music.
 - **The graphics chip matches the 1993 reference** at 17 steps (the generic per-scene check).
 - The credits' picture 1 (which shows this part's "Code" page) is captured from this scene, step 3,664
-  of its own count (see `docs/scenes/credits.md`).
+  of its own count (see [the credits' page](credits.md)).
 
 ## What was not checked
 

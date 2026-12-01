@@ -66,6 +66,12 @@ EOF
 mkdir -p "$APP/Contents/Resources"
 cp Data/AppIcon/AppIcon.icns "$APP/Contents/Resources/"
 
+# The licences: this project's, and the two that must travel with every copy of the program.
+mkdir -p "$APP/Contents/Resources/Licences"
+cp UNLICENSE "$APP/Contents/Resources/Licences/UNLICENSE.txt"
+cp ThirdParty/libopenmpt/LICENSE "$APP/Contents/Resources/Licences/libopenmpt-LICENSE.txt"
+cp ThirdParty/xBR-LICENSE.txt "$APP/Contents/Resources/Licences/"
+
 # The original tracker songs (scrambled as shipped; the program unscrambles them): see Data/Music/README.md.
 mkdir -p "$APP/Contents/Resources/Music"
 cp Data/Music/MUSIC*.S3M "$APP/Contents/Resources/Music/"
@@ -128,13 +134,20 @@ echo "Built $APP"
 # The app is signed with the Developer ID certificate and the hardened runtime, sent to Apple's notary
 # service (it scans the app; usually a few minutes), and Apple's approval is stapled to it, so other
 # Macs open it without a warning, even offline. Needs, in this Mac's keychain: the certificate (with its
-# private key) and the notary password stored by `xcrun notarytool store-credentials` (state.md, "Next
-# steps"). Nothing secret is in this file: the certificate's name is printed in every app it signs.
-# The work is done in a temporary folder outside the project, which a synced folder cannot re-tag.
+# private key) and the notary password stored by `xcrun notarytool store-credentials` under the
+# profile name below. The certificate is found in the keychain; SIGN_IDENTITY names another one, and
+# NOTARY_PROFILE another profile. The work is done in a temporary folder outside the project, which a
+# synced folder cannot re-tag.
 [ "${1:-}" = release ] || exit 0
 trap - EXIT          # from here a failure must not delete the app just built
 
-IDENTITY="${SIGN_IDENTITY:-Developer ID Application: <name removed> (<team id removed>)}"
+IDENTITY="${SIGN_IDENTITY:-$(security find-identity -v -p codesigning |
+    sed -n 's/.*"\(Developer ID Application: [^"]*\)".*/\1/p' | head -1)}"
+if [ -z "$IDENTITY" ]; then
+    echo "No \"Developer ID Application\" certificate in the keychain (or set SIGN_IDENTITY)." >&2
+    exit 1
+fi
+echo "Signing with: $IDENTITY"
 PROFILE="${NOTARY_PROFILE:-srmetal-notary}"
 NAME="Second Reality - Metal"
 VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP/Contents/Info.plist")

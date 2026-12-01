@@ -408,9 +408,8 @@ flag and the left-over bytes in its polygon records, see "Kept quirks") changes 
 animation when every frame is drawn. This compares the Swift replay with itself, not with the
 assembly; the assembly comparison is the 124 cases.
 
-**The tool from a git worktree.** The tool finds the original source next to this project
-(`../secondreality`). From a worktree that path does not reach it; set `SR_ORIGINAL` to the
-folder instead: `SR_ORIGINAL=/path/to/secondreality python3 tools/visu_reference.py`.
+**Where the tool finds the original.** It looks for the original source next to this project
+(`../secondreality`); set `SR_ORIGINAL` to use another folder: `SR_ORIGINAL=/path/to/secondreality python3 tools/visu_reference.py`.
 
 **Departures of the tool from running the text exactly** (none changes a result): the two block
 copy / fill helpers, written as 512 hand-encoded instructions that are jumped into, are replaced by

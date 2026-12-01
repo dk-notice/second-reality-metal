@@ -1,4 +1,4 @@
-# Second Reality Scenes (Metal)
+# Second Reality - Metal
 
 Future Crew's 1993 PC demo *Second Reality*, re-created from scratch, scene by scene, as one native macOS
 app that draws on the graphics chip. Each scene can be watched on its own, and **Play Demo** runs them in
@@ -315,7 +315,8 @@ shaders (MIT licence).
   out from its source and simulated against the real music, and how Play Demo follows it.
 - [docs/future-ideas.md](docs/future-ideas.md): what could be added (an Intel build, video export from a menu).
 - `Data/*/README.md`: what each folder of original data holds, and why it has to ship.
-- [state.md](state.md): development notes (status, rules, traps); not needed to use the app.
+- [state.md](state.md): the working notes kept for the AI coding assistant (Claude Code) this project was
+  built with: status, decisions, rules and traps. Not needed to use the app.
 
 ## How faithful is the 1993 look?
 
@@ -374,6 +375,11 @@ anniversary. Everything here was worked out from that release:
   <https://github.com/ConspiracyHu/SecondRealityW32>
 - Fabien Sanglard's code review of the original: <https://fabiensanglard.net/second_reality/>
 
+The development tools in `tools/` and some READMEs refer to the original source as `../secondreality`:
+a copy of <https://github.com/mtuomi/SecondReality> in a folder of that name next to this one. The tools
+take another location from `SR_ORIGINAL` or as an argument (see each tool's first lines). The app itself
+needs none of it.
+
 No code from the original or from those ports is included here. The scenes were re-implemented from the
 original's logic, and tables the original shipped as data files are calculated instead (the exceptions: the
 lens's table 4 and the mountain and water scrollers' position tables, which cannot be, see
@@ -392,12 +398,14 @@ The end scroller's Modern look uses SuperClarendon, a typeface that comes with m
 this project).
 
 The xBR level 2 and Super-xBR picture scalers (`Sources/SRMetal/Core/PictureScaler.swift`) are written
-for Metal from Hyllian's published shaders (libretro "slang-shaders", copyright 2011-2022 Hyllian),
+for Metal from Hyllian's published shaders (libretro "slang-shaders", copyright 2011-2022 (xBR level 2) and 2015 (Super-xBR) Hyllian),
 used under the MIT licence: see [ThirdParty/xBR-LICENSE.txt](ThirdParty/xBR-LICENSE.txt).
 
 ## Licence
 
 This project is released into the public domain under the [Unlicense](UNLICENSE), the same terms Future Crew
 chose for the original. You may copy, change and use it for any purpose, with no conditions and no warranty.
-The exception is `ThirdParty/libopenmpt`, which keeps its own BSD licence (its copyright notice must be kept
-with any copy of the program).
+Two parts keep their own licences, whose notices must be kept with any copy of the program:
+`ThirdParty/libopenmpt` (BSD 3-clause) and the xBR picture scalers in
+`Sources/SRMetal/Core/PictureScaler.swift` (MIT, see [ThirdParty/xBR-LICENSE.txt](ThirdParty/xBR-LICENSE.txt)).
+`build.sh` puts both notices, and the Unlicense, inside the app (`Contents/Resources/Licences/`).
