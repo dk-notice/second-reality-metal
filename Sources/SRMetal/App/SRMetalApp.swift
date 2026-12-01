@@ -371,7 +371,7 @@ struct SRMetalApp: App {
     @StateObject private var thumbnails = Thumbnails()
 
     var body: some Scene {
-        Window("SR Metal", id: "main") {
+        Window("Second Reality - Metal", id: "main") {
             ContentView()
                 .environmentObject(model)
                 .environmentObject(thumbnails)

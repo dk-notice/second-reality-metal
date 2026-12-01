@@ -133,6 +133,20 @@ The full Xcode app is not needed, and nothing else needs installing: the one out
 open build/SRMetal.app
 ```
 
+The app is called **Second Reality - Metal** (version 1.0). Its icon is the demo's end picture: see
+[Data/AppIcon/README.md](Data/AppIcon/README.md).
+
+### Making the copy to give away
+
+`./build.sh` signs the app for the Mac that built it only; another Mac would warn about it. For other
+people, `./build.sh release` also makes `build/SecondReality-Metal-<version>.zip`: the app signed with a
+Developer ID certificate and the hardened runtime, notarised by Apple (Apple scans it; it takes a few
+minutes) and with Apple's approval stapled to it, so it opens on any Mac with Apple silicon and macOS 15
+or later without a warning, even offline. It needs, in the keychain of the Mac that builds it, a
+"Developer ID Application" certificate with its private key and a notary password stored by
+`xcrun notarytool store-credentials` (the profile name and certificate can be changed with the
+`NOTARY_PROFILE` and `SIGN_IDENTITY` environment variables).
+
 ### Controls
 
 ![The app's window: scene list on the left, the scene on the right](docs/images/window.png)
@@ -299,7 +313,7 @@ shaders (MIT licence).
   these).
 - [docs/demo-timeline.md](docs/demo-timeline.md): when each part of the original demo starts and ends, worked
   out from its source and simulated against the real music, and how Play Demo follows it.
-- [docs/future-ideas.md](docs/future-ideas.md): what may come next (a signed release).
+- [docs/future-ideas.md](docs/future-ideas.md): what could be added (an Intel build, video export from a menu).
 - `Data/*/README.md`: what each folder of original data holds, and why it has to ship.
 - [state.md](state.md): development notes (status, rules, traps); not needed to use the app.
 
