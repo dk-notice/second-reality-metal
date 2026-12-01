@@ -48,6 +48,8 @@ complete C++ port is in `../SecondRealityPlusPlus`; a copy of the released demo 
      (G2, valid to 2027-12-31; Xcode's Manage Certificates had refused with "only the Account
      Holder", the website route worked) and the notary profile `srmetal-notary`.
    - The certificate is backed up as a .p12 off this Mac (2026-12-01). The user hands out the zip.
+   - The zip was made again on 2026-12-01 with the licence notices inside (notarised, checked unpacked
+     as Finder does and marked as downloaded: accepted, self-test passes). That copy is the one given out.
    - Whoever runs it needs Apple Silicon and macOS 15 or later. The first open shows macOS's usual "downloaded
      from the Internet. Are you sure?" question (normal for every downloaded app), no warning.
    - Changing the bundle id reset the app's remembered settings (only Music > Allow for Output Delay,
