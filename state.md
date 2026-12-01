@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-12-01 (public-repository review under way)
+Last updated: 2026-12-01 (the public-repository review is done)
 
 ## Goal
 A native macOS app that re-creates Second Reality (Future Crew, 1993) from scratch, drawn on the graphics
@@ -23,7 +23,8 @@ complete C++ port is in `../SecondRealityPlusPlus`; a copy of the released demo 
   2,588, Plasma Cube 2,048, Sine Landscape 2,048, 3D City 3,639, Ships 592.
 - Self-test: 652 checks, all pass. `--demo-timeline`: every part starts on the step
   `tools/demo_timeline.py` gives.
-- The video export works. The Modern-look video of the whole demo is on YouTube.
+- The video export works. The Modern-look video of the whole demo is on YouTube (`youtu.be/sor9QusiUv4`,
+  linked from the README).
 - main is on GitHub. The repository is PUBLIC.
 - The app is Apple Silicon only (arm64) and needs macOS 15. `./build.sh` signs it ad hoc (this Mac only); `./build.sh
   release` makes the signed, notarised zip for other Macs.
@@ -51,14 +52,16 @@ complete C++ port is in `../SecondRealityPlusPlus`; a copy of the released demo 
      from the Internet. Are you sure?" question (normal for every downloaded app), no warning.
    - Changing the bundle id reset the app's remembered settings (only Music > Allow for Output Delay,
      which defaults to on).
-4. IN PROGRESS (2026-12-01): A PUBLIC-REPOSITORY REVIEW OF THE DOCS, as they read on GitHub.
-   - Decided: the git history is rewritten to remove personal details (the user's OK, 2026-12-01),
-     then force-pushed only after the user confirms. `build.sh` finds the signing certificate in the
-     keychain, so no name is in the code.
-   - Decided: state.md stays in the repository, kept free of personal details.
-   - Proposed, waiting for the user's OK: (A) licence notices into the app and the README's licence
-     section; (B) "the user chose" wording in `PictureScaler.swift`; (C) internal wording in the docs
-     (scene pages, `../secondreality` paths, links); (D) README title and the GitHub description.
+4. DONE 2026-12-01: the public-repository review of the docs.
+   - The git history was rewritten (`git filter-repo`) to remove personal details and force-pushed
+     with the user's OK; every commit from the certificate work on has a new ID. Asking GitHub Support
+     to purge the old cached commits is the user's to do. Never put personal details in a file or a
+     commit message.
+   - `build.sh` finds the signing certificate in the keychain; the app carries the three licence notices
+     (`Contents/Resources/Licences/`).
+   - state.md stays in the repository (the README calls it Claude Code's working notes), free of
+     personal details.
+   - The README links the demo video on YouTube (the Modern-look export).
 5. `docs/images/window.png` (the README's picture) is out of date because the list has a new first row.
    It needs a screenshot from the user, of the window only.
 6. Interface ideas: only if the user brings them up.

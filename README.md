@@ -4,6 +4,9 @@ Future Crew's 1993 PC demo *Second Reality*, re-created from scratch, scene by s
 app that draws on the graphics chip. Each scene can be watched on its own, and **Play Demo** runs them in
 the original order with the original music.
 
+**Watch it:** [the whole demo on YouTube](https://www.youtube.com/watch?v=sor9QusiUv4), in the Modern
+look, exported directly from the program (see [Exporting the demo as a video](#exporting-the-demo-as-a-video)).
+
 Every scene can be shown two ways, switchable at any time:
 
 - **Modern look**: full display resolution, soft edges, smooth motion.
