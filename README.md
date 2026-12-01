@@ -17,31 +17,31 @@ The 25 scenes, in the demo's order (the hidden starfield, which the demo only sh
 
 | | Modern look | 1993 look |
 |---|---|---|
-| Opening Credits | ![](docs/images/opening-credits-modern.png) | ![](docs/images/opening-credits-classic.png) |
-| Ships Fly-by | ![](docs/images/ships-flyby-modern.png) | ![](docs/images/ships-flyby-classic.png) |
-| Explosion | ![](docs/images/explosion-modern.png) | ![](docs/images/explosion-classic.png) |
-| Title Picture | ![](docs/images/title-picture-modern.png) | ![](docs/images/title-picture-classic.png) |
-| Glenz Vectors | ![](docs/images/glenz-vectors-modern.png) | ![](docs/images/glenz-vectors-classic.png) |
-| Dot Tunnel | ![](docs/images/dot-tunnel-modern.png) | ![](docs/images/dot-tunnel-classic.png) |
-| Rings | ![](docs/images/rings-modern.png) | ![](docs/images/rings-classic.png) |
-| Interference | ![](docs/images/interference-modern.png) | ![](docs/images/interference-classic.png) |
-| Techno Bars | ![](docs/images/techno-bars-modern.png) | ![](docs/images/techno-bars-classic.png) |
-| Troll | ![](docs/images/troll-modern.png) | ![](docs/images/troll-classic.png) |
-| Screen Switches Off | ![](docs/images/switch-off-modern.png) | ![](docs/images/switch-off-classic.png) |
-| Mountain Scroller | ![](docs/images/mountain-scroller-modern.png) | ![](docs/images/mountain-scroller-classic.png) |
-| Lens | ![](docs/images/lens-modern.png) | ![](docs/images/lens-classic.png) |
-| Rotozoomer | ![](docs/images/rotozoomer-modern.png) | ![](docs/images/rotozoomer-classic.png) |
-| Plasma | ![](docs/images/plasma-modern.png) | ![](docs/images/plasma-classic.png) |
-| Plasma Cube | ![](docs/images/plasma-cube-modern.png) | ![](docs/images/plasma-cube-classic.png) |
-| Bouncing Dots | ![](docs/images/bouncing-dots-modern.png) | ![](docs/images/bouncing-dots-classic.png) |
-| Water Scroller | ![](docs/images/water-scroller-modern.png) | ![](docs/images/water-scroller-classic.png) |
-| 3D Sine Landscape | ![](docs/images/sine-landscape-modern.png) | ![](docs/images/sine-landscape-classic.png) |
-| Jelly Logo | ![](docs/images/jelly-logo-modern.png) | ![](docs/images/jelly-logo-classic.png) |
-| 3D City | ![](docs/images/city-3d-modern.png) | ![](docs/images/city-3d-classic.png) |
-| End Picture | ![](docs/images/end-picture-modern.png) | ![](docs/images/end-picture-classic.png) |
-| Credits | ![](docs/images/credits-modern.png) | ![](docs/images/credits-classic.png) |
-| End Scroller | ![](docs/images/end-scroller-modern.png) | ![](docs/images/end-scroller-classic.png) |
-| Hidden Starfield | ![](docs/images/starfield-modern.png) | ![](docs/images/starfield-classic.png) |
+| [Opening Credits](docs/scenes/opening-credits.md) | ![](docs/images/opening-credits-modern.png) | ![](docs/images/opening-credits-classic.png) |
+| [Ships Fly-by](docs/scenes/ships-flyby.md) | ![](docs/images/ships-flyby-modern.png) | ![](docs/images/ships-flyby-classic.png) |
+| [Explosion](docs/scenes/explosion.md) | ![](docs/images/explosion-modern.png) | ![](docs/images/explosion-classic.png) |
+| [Title Picture](docs/scenes/title-and-end-pictures.md) | ![](docs/images/title-picture-modern.png) | ![](docs/images/title-picture-classic.png) |
+| [Glenz Vectors](docs/scenes/glenz-vectors.md) | ![](docs/images/glenz-vectors-modern.png) | ![](docs/images/glenz-vectors-classic.png) |
+| [Dot Tunnel](docs/scenes/dot-tunnel.md) | ![](docs/images/dot-tunnel-modern.png) | ![](docs/images/dot-tunnel-classic.png) |
+| [Rings](docs/scenes/rings-and-interference.md) | ![](docs/images/rings-modern.png) | ![](docs/images/rings-classic.png) |
+| [Interference](docs/scenes/rings-and-interference.md) | ![](docs/images/interference-modern.png) | ![](docs/images/interference-classic.png) |
+| [Techno Bars](docs/scenes/techno-bars.md) | ![](docs/images/techno-bars-modern.png) | ![](docs/images/techno-bars-classic.png) |
+| [Troll](docs/scenes/troll-and-switch-off.md) | ![](docs/images/troll-modern.png) | ![](docs/images/troll-classic.png) |
+| [Screen Switches Off](docs/scenes/troll-and-switch-off.md) | ![](docs/images/switch-off-modern.png) | ![](docs/images/switch-off-classic.png) |
+| [Mountain Scroller](docs/scenes/mountain-scroller.md) | ![](docs/images/mountain-scroller-modern.png) | ![](docs/images/mountain-scroller-classic.png) |
+| [Lens](docs/scenes/lens.md) | ![](docs/images/lens-modern.png) | ![](docs/images/lens-classic.png) |
+| [Rotozoomer](docs/scenes/rotozoomer.md) | ![](docs/images/rotozoomer-modern.png) | ![](docs/images/rotozoomer-classic.png) |
+| [Plasma](docs/scenes/plasma.md) | ![](docs/images/plasma-modern.png) | ![](docs/images/plasma-classic.png) |
+| [Plasma Cube](docs/scenes/plasma-cube.md) | ![](docs/images/plasma-cube-modern.png) | ![](docs/images/plasma-cube-classic.png) |
+| [Bouncing Dots](docs/scenes/bouncing-dots.md) | ![](docs/images/bouncing-dots-modern.png) | ![](docs/images/bouncing-dots-classic.png) |
+| [Water Scroller](docs/scenes/water-scroller.md) | ![](docs/images/water-scroller-modern.png) | ![](docs/images/water-scroller-classic.png) |
+| [3D Sine Landscape](docs/scenes/sine-landscape.md) | ![](docs/images/sine-landscape-modern.png) | ![](docs/images/sine-landscape-classic.png) |
+| [Jelly Logo](docs/scenes/jelly-logo.md) | ![](docs/images/jelly-logo-modern.png) | ![](docs/images/jelly-logo-classic.png) |
+| [3D City](docs/scenes/city-3d.md) | ![](docs/images/city-3d-modern.png) | ![](docs/images/city-3d-classic.png) |
+| [End Picture](docs/scenes/title-and-end-pictures.md) | ![](docs/images/end-picture-modern.png) | ![](docs/images/end-picture-classic.png) |
+| [Credits](docs/scenes/credits.md) | ![](docs/images/credits-modern.png) | ![](docs/images/credits-classic.png) |
+| [End Scroller](docs/scenes/end-scroller.md) | ![](docs/images/end-scroller-modern.png) | ![](docs/images/end-scroller-classic.png) |
+| [Hidden Starfield](docs/scenes/starfield.md) | ![](docs/images/starfield-modern.png) | ![](docs/images/starfield-classic.png) |
 
 ## What this is, and is not
 
