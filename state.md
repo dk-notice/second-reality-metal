@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-12-01 (the public-repository review is done)
+Last updated: 2026-12-01 (release 1.0 published on GitHub; the public review is done)
 
 ## Goal
 A native macOS app that re-creates Second Reality (Future Crew, 1993) from scratch, drawn on the graphics
@@ -10,7 +10,7 @@ second). The original source is public domain and lives in `../secondreality` fo
 complete C++ port is in `../SecondRealityPlusPlus`; a copy of the released demo is in
 `../second-reality-original`.
 
-## Status (2026-11-27)
+## Status (2026-12-01)
 - Development is finished. 25 scenes work in both looks, listed in the demo's order under a "Scenes"
   heading, with Play Demo as the list's first row. The Hidden Starfield is last (it is not in the demo).
   Each scene's page (`docs/scenes/`) says what was built and checked. The user has seen every scene in
@@ -29,45 +29,35 @@ complete C++ port is in `../SecondRealityPlusPlus`; a copy of the released demo 
 - The app is Apple Silicon only (arm64) and needs macOS 15. `./build.sh` signs it ad hoc (this Mac only); `./build.sh
   release` makes the signed, notarised zip for other Macs.
 
+## Release
+- Version 1.0 is PUBLISHED as the GitHub release `v1.0` (tag on bf1272e, the commit the zip was built
+  from). The README's "Download" section, near the top, has a button to the latest release and the
+  steps to open the app.
+- `./build.sh release` makes `build/SecondReality-Metal-<version>.zip`: "Second Reality - Metal.app",
+  bundle id `io.github.dk-notice.srmetal`, icon from the end picture (`Data/AppIcon`). Signed with the
+  Developer ID certificate (found in the keychain by `build.sh`; `SIGN_IDENTITY` overrides) and the
+  hardened runtime, notarised (notary profile `srmetal-notary`; a few minutes to 45), stapled. The app
+  carries the Unlicense, libopenmpt and xBR notices in `Contents/Resources/Licences/`.
+- Checking a zip: unpack it with `ditto -x -k` (as Finder does; plain `unzip` breaks the signature),
+  mark it downloaded (quarantine), then `spctl --assess --type execute -v` must say "Notarized
+  Developer ID", and the self-test must pass from it.
+- A new version: raise `CFBundleShortVersionString` and `CFBundleVersion` in `build.sh`, commit, run
+  `./build.sh release`, tag that commit and `gh release create` with the zip (README, "Making the copy
+  to give away").
+- The certificate (valid to 2027-12-31) is backed up as a .p12 off this Mac.
+
+## Public repository
+- The git history was rewritten on 2026-12-01 (`git filter-repo`) to remove personal details and
+  force-pushed with the user's OK. GitHub still serves the old commits by ID; the user chose not to ask
+  for a purge. NEVER put personal details (email, name, Team ID, home paths) in a file or a commit
+  message.
+- state.md stays in the repository; the README calls it Claude Code's working notes. Keep it free of
+  personal details.
+- The docs were reviewed for a public reader on 2026-12-01: no wording about "the user" or sessions,
+  links work on GitHub, licences and credits correct.
+
 ## Next steps
-1. DONE 2026-11-27: the documentation clean-up.
-   - `docs/dev-notes.md` was removed. Its few facts not found elsewhere were moved first; the file
-     stays in git history.
-   - The dated work logs and code-review sections were removed from the docs.
-   - Every page was checked against the code.
-2. DONE 2026-11-27: the plasma's self-test pictures now land in each of its three falls (17
-   checkpoints in `Core/DemoScene.swift`); with the fall broken in the drawing only, six fail.
-3. SIGNED RELEASE: DONE 2026-12-01. `./build.sh release` makes `build/SecondReality-Metal-1.0.zip`
-   (16 MB): "Second Reality - Metal.app", bundle id `io.github.dk-notice.srmetal`, version 1.0, icon
-   from the end picture (`Data/AppIcon`, dark blue background: the user's choice). Signed with the
-   Developer ID certificate and the hardened runtime (no entitlements needed), notarised by Apple
-   (Accepted; it took about 45 minutes the first time), stapled. Checked on a copy marked as downloaded
-   (quarantine): `spctl` accepts it ("Notarized Developer ID"), `stapler validate` and
-   `syspolicy_check distribution` pass, and the full self-test passes from it.
-   - The keychain holds: the "Developer ID Application" certificate, which `build.sh` finds by itself
-     (G2, valid to 2027-12-31; Xcode's Manage Certificates had refused with "only the Account
-     Holder", the website route worked) and the notary profile `srmetal-notary`.
-   - The certificate is backed up as a .p12 off this Mac (2026-12-01). The user hands out the zip.
-   - PUBLISHED 2026-12-01 as the GitHub release `v1.0` (tag on bf1272e, the commit the zip was built
-     from), linked from the README. A new version: see the README, "Making the copy to give away".
-   - The zip was made again on 2026-12-01 with the licence notices inside (notarised, checked unpacked
-     as Finder does and marked as downloaded: accepted, self-test passes). That copy is the one given out.
-   - Whoever runs it needs Apple Silicon and macOS 15 or later. The first open shows macOS's usual "downloaded
-     from the Internet. Are you sure?" question (normal for every downloaded app), no warning.
-   - Changing the bundle id reset the app's remembered settings (only Music > Allow for Output Delay,
-     which defaults to on).
-4. DONE 2026-12-01: the public-repository review of the docs.
-   - The git history was rewritten (`git filter-repo`) to remove personal details and force-pushed
-     with the user's OK; every commit from the certificate work on has a new ID. GitHub still serves the
-     old commits by ID; the user chose not to ask GitHub Support to purge them (2026-12-01). Never put personal details in a file or a
-     commit message.
-   - `build.sh` finds the signing certificate in the keychain; the app carries the three licence notices
-     (`Contents/Resources/Licences/`).
-   - state.md stays in the repository (the README calls it Claude Code's working notes), free of
-     personal details.
-   - The README links the demo video on YouTube (the Modern-look export).
-5. DONE 2026-12-01: `docs/images/window.png` is a new capture of the window (Lens chosen).
-6. Interface ideas: only if the user brings them up.
+- Nothing is planned. Interface ideas only if the user brings them up.
 
 ## How to build and run
 - `./build.sh` builds `build/SRMetal.app`. The first build also builds libopenmpt (about 15 s); run it
